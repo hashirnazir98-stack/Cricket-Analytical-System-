@@ -1,0 +1,59 @@
+-- Cricket Analytical System SQL Queries
+
+-- Feature 1: Add New Team
+INSERT INTO Teams
+VALUES (1,'Pakistan','Pakistan');
+
+-- Feature 2: Add New Player
+INSERT INTO Players
+VALUES (1,'Babar Azam',1,'Batsman',30);
+
+-- Feature 3: Update Player Information
+UPDATE Players
+SET Age = 31
+WHERE PlayerID = 1;
+
+-- Feature 4: Delete Player Record
+DELETE FROM Players
+WHERE PlayerID = 1;
+
+-- Feature 5: Schedule Match
+INSERT INTO Matches
+VALUES (1,1,2,1,1,'2026-06-10');
+
+-- Feature 6: Update Match Date
+UPDATE Matches
+SET MatchDate='2026-06-15'
+WHERE MatchID=1;
+
+-- Feature 7: Search Player Statistics
+SELECT *
+FROM BattingStats
+WHERE PlayerID = 1;
+
+-- Feature 8: View Team Performance
+SELECT T.TeamName,
+COUNT(M.MatchID) AS TotalMatches
+FROM Teams T
+JOIN Matches M
+ON T.TeamID=M.Team1ID
+GROUP BY T.TeamName;
+
+-- Feature 9: View Top Run Scorers
+SELECT PlayerID,
+SUM(Runs) AS TotalRuns
+FROM BattingStats
+GROUP BY PlayerID
+ORDER BY TotalRuns DESC;
+
+-- Feature 10: Generate Match Analysis Report
+SELECT
+P.PlayerName,
+SUM(B.Runs) AS TotalRuns,
+SUM(BW.Wickets) AS TotalWickets
+FROM Players P
+LEFT JOIN BattingStats B
+ON P.PlayerID=B.PlayerID
+LEFT JOIN BowlingStats BW
+ON P.PlayerID=BW.PlayerID
+GROUP BY P.PlayerName;
